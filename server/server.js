@@ -14,6 +14,7 @@ const verifyAdmin = require("./middleware/auth");
 dotenv.config();
 
 const app = express();
+app.set("trust proxy", 1);
 // Connect to MongoDB before handling API requests
 let databaseReady;
 
