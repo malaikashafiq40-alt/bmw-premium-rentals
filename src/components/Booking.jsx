@@ -76,17 +76,20 @@ function Booking({ selectedCar, selectedExperience }) {
     setMessage("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/bookings", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        "https://bmwpremiumrentals-jj7o1811.back4.app/api/bookings",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            ...formData,
+            experience: selectedExperience,
+            estimatedTotal,
+          }),
         },
-        body: JSON.stringify({
-          ...formData,
-          experience: selectedExperience,
-          estimatedTotal,
-        }),
-      });
+      );
 
       const data = await response.json();
 
