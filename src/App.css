@@ -1,0 +1,1521 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap");
+
+:root {
+  font-family: "Montserrat", sans-serif;
+  color: #ffffff;
+  background: #090d13;
+  font-synthesis: none;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #090d13;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  min-height: 90px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #090d13;
+  border-bottom: 1px solid #202a35;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Actual BMW logo image */
+.bmw-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.brand-text small {
+  display: block;
+  color: #1689df;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: #d0d5dc;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #1689df;
+}
+.nav-links a.active {
+  color: #1689df;
+  font-weight: 600;
+}
+
+.nav-button {
+  padding: 13px 23px;
+  background: #1689df;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.nav-button:hover,
+.primary-button:hover {
+  background: #ffffff;
+  color: #090d13;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #536273;
+  background: transparent;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 670px;
+  padding: 80px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 45%, #203c59 0%, transparent 38%),
+    linear-gradient(115deg, #090d13 25%, #142438 100%);
+}
+
+.hero-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.4));
+}
+
+.subtitle {
+  color: #1689df;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 6vw, 78px);
+  line-height: 1.13;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.about h2 span {
+  color: #1689df;
+}
+
+.hero-description {
+  color: #c1c8d1;
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 490px;
+  margin-top: 25px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 35px;
+  align-items: center;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-block;
+  padding: 15px 24px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.primary-button {
+  background: #1689df;
+  color: white;
+}
+
+.secondary-button {
+  border: 1px solid #68798a;
+  color: white;
+}
+
+.secondary-button:hover {
+  border-color: #1689df;
+  color: #1689df;
+}
+
+.hero-features {
+  display: flex;
+  gap: 40px;
+  margin-top: 65px;
+}
+
+.hero-features div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-features strong {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.hero-features small {
+  font-size: 10px;
+  color: #929daa;
+}
+
+.hero-side-text {
+  position: absolute;
+  right: 5%;
+  bottom: 50px;
+  color: #a9b5c2;
+  font-size: 10px;
+  letter-spacing: 4px;
+  writing-mode: vertical-rl;
+}
+
+/* COLLECTION */
+
+.collection {
+  padding: 110px 8%;
+  background: #101923;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading h2,
+.about h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin-bottom: 15px;
+}
+
+.section-heading > p:last-child {
+  color: #aab4c0;
+  font-size: 13px;
+}
+
+.car-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.car-card {
+  background: #182432;
+  border: 1px solid #2a3948;
+  transition: 0.3s;
+  overflow: hidden;
+}
+
+.car-card:hover {
+  transform: translateY(-8px);
+  border-color: #1689df;
+}
+
+/* Car images */
+
+.car-image {
+  width: 100%;
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.car-card:hover .car-image img {
+  transform: scale(1.05);
+}
+
+/* Image fallback backgrounds */
+
+.car-three {
+  background: linear-gradient(135deg, #243c54, #101820);
+}
+
+.car-x5 {
+  background: linear-gradient(135deg, #334456, #101820);
+}
+
+.car-i4 {
+  background: linear-gradient(135deg, #17466a, #101820);
+}
+
+/* Car information */
+
+.car-info {
+  padding: 25px;
+}
+
+.car-category {
+  font-size: 10px;
+  color: #1689df;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.car-info h3 {
+  font-size: 21px;
+  margin: 12px 0;
+}
+
+.car-info > p:not(.car-category) {
+  color: #aab4c0;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.car-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+  color: #aab4c0;
+  font-size: 12px;
+}
+
+.car-price {
+  margin: 20px 0;
+}
+
+.car-price h4 {
+  color: #1689df;
+  font-size: 19px;
+}
+
+.car-price h4 span {
+  color: #929daa;
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.car-info a {
+  display: inline-block;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 25px;
+}
+
+/* RENTAL OPTIONS */
+
+.rental-options {
+  padding: 100px 8%;
+  background: var(--section-bg);
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.option-card {
+  background: #182432;
+  border: 1px solid #2a3948;
+  padding: 40px;
+  transition: 0.3s;
+}
+
+.option-card:hover {
+  border-color: #1689df;
+}
+
+.option-number {
+  color: #1689df;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.option-card h3 {
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.option-card p {
+  color: #aab4c0;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* ABOUT */
+
+.about {
+  padding: 110px 10%;
+  background:
+    radial-gradient(ellipse at 80% 50%, #1a3855, transparent 50%), #101923;
+  text-align: center;
+}
+
+.about-content {
+  max-width: 700px;
+  margin: auto;
+}
+
+.about-content > p:not(.subtitle) {
+  color: #b5c0cb;
+  font-size: 14px;
+  line-height: 2;
+  margin: 20px 0 35px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 55px 8% 20px;
+  background: #070a0f;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 40px;
+}
+
+.footer-content h2 {
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+.footer-content h2 span {
+  color: #1689df;
+}
+
+.footer-content p {
+  color: #929daa;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 25px;
+}
+
+.footer-links a {
+  color: #c1c8d1;
+  font-size: 12px;
+}
+
+.footer-links a:hover {
+  color: #1689df;
+}
+
+.copyright {
+  border-top: 1px solid #202a35;
+  padding-top: 20px;
+  color: #768391;
+  font-size: 10px;
+  text-align: center;
+}
+
+/* LIGHT THEME */
+
+.website.light-theme {
+  background: #f4f6f8;
+  color: #17212c;
+}
+
+.light-theme .navbar,
+.light-theme footer {
+  background: #ffffff;
+}
+
+.light-theme .navbar {
+  border-color: #dce2e8;
+}
+
+.light-theme .nav-links a,
+.light-theme .footer-links a {
+  color: #263545;
+}
+
+.light-theme .hero {
+  background: linear-gradient(115deg, #f4f6f8, #dce8f3);
+}
+
+.light-theme .hero h1,
+.light-theme .car-info h3,
+.light-theme .option-card h3,
+.light-theme .footer-content h2 {
+  color: #17212c;
+}
+
+.light-theme .hero-description,
+.light-theme .section-heading > p:last-child,
+.light-theme .car-info > p:not(.car-category),
+.light-theme .option-card p,
+.light-theme .about-content > p:not(.subtitle),
+.light-theme .footer-content p {
+  color: #526170;
+}
+
+.light-theme .collection,
+.light-theme .about {
+  background: #e9eef3;
+}
+
+.light-theme .car-card,
+.light-theme .option-card {
+  background: #ffffff;
+  border-color: #d7e0e8;
+}
+
+.light-theme .secondary-button {
+  color: #17212c;
+  border-color: #657789;
+}
+
+.light-theme .theme-toggle {
+  color: #17212c;
+  border-color: #aab7c4;
+}
+
+.light-theme .copyright {
+  border-color: #dce2e8;
+  color: #64748b;
+}
+
+.light-theme .car-specs {
+  color: #526170;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 20px 5%;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .nav-links {
+    gap: 18px;
+  }
+
+  .hero {
+    padding: 90px 7%;
+  }
+
+  .car-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    justify-content: center;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .nav-button {
+    display: none;
+  }
+
+  .hero {
+    min-height: 600px;
+    padding: 80px 7%;
+  }
+
+  .hero-features {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .hero-side-text {
+    display: none;
+  }
+
+  .hero-buttons {
+    flex-wrap: wrap;
+  }
+
+  .car-grid,
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .collection,
+  .rental-options {
+    padding: 75px 6%;
+  }
+
+  .car-card {
+    width: 100%;
+  }
+
+  .car-image {
+    height: 220px;
+  }
+
+  .car-info {
+    padding: 25px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* CAR SEARCH */
+
+.car-search {
+  width: 100%;
+  max-width: 450px;
+  margin: 30px auto 0;
+  position: relative;
+}
+
+.car-search input {
+  width: 100%;
+  padding: 16px 45px 16px 18px;
+  background: #182432;
+  border: 1px solid #394b5d;
+  border-radius: 4px;
+  outline: none;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.car-search input:focus {
+  border-color: #1689df;
+  box-shadow: 0 0 10px rgba(22, 137, 223, 0.15);
+}
+
+.car-search input::placeholder {
+  color: #929daa;
+}
+
+.car-search span {
+  position: absolute;
+  right: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1689df;
+  font-size: 24px;
+  pointer-events: none;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #aab4c0;
+  padding: 40px 10px;
+  font-size: 14px;
+}
+
+/* LIGHT THEME SEARCH */
+
+.light-theme .car-search input {
+  background: #ffffff;
+  color: #17212c;
+  border-color: #cbd5df;
+}
+
+.light-theme .no-results {
+  color: #526170;
+}
+
+.footer-whatsapp {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 18px;
+  background: #1689df;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.footer-whatsapp:hover {
+  background: #ffffff;
+  color: #090d13;
+}
+
+/* BOOKING SECTION */
+
+.booking {
+  padding: 100px 8%;
+  background: #101923;
+}
+
+.booking-form {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 35px;
+  background: #182432;
+  border: 1px solid #2a3948;
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group label {
+  color: #c1c8d1;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 14px;
+  background: #101923;
+  border: 1px solid #394b5d;
+  border-radius: 3px;
+  outline: none;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #1689df;
+}
+
+.form-group input::placeholder {
+  color: #929daa;
+}
+
+.booking-button {
+  margin-top: 30px;
+  padding: 15px 25px;
+  background: #1689df;
+  color: white;
+  border: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.booking-button:hover {
+  background: white;
+  color: #090d13;
+}
+
+.booking-message {
+  margin-top: 20px;
+  color: #1689df;
+  font-size: 13px;
+}
+
+/* BOOKING LIGHT THEME */
+
+.light-theme .booking {
+  background: #e9eef3;
+}
+
+.light-theme .booking-form {
+  background: white;
+  border-color: #d7e0e8;
+}
+
+.light-theme .form-group label {
+  color: #263545;
+}
+
+.light-theme .form-group input,
+.light-theme .form-group select {
+  background: #f4f6f8;
+  color: #17212c;
+  border-color: #cbd5df;
+}
+
+.light-theme .booking-message {
+  color: #0875bd;
+}
+
+/* BOOKING MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+  .booking {
+    padding: 75px 6%;
+  }
+
+  .booking-form {
+    padding: 22px;
+  }
+
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-button {
+    width: 100%;
+  }
+}
+
+/* LOCKED SELECTED BMW FIELD */
+
+.booking-form input[readonly] {
+  cursor: not-allowed;
+  border-color: #1689df;
+  background: #101923;
+  color: #1689df;
+  font-weight: 600;
+}
+
+.light-theme .booking-form input[readonly] {
+  background: #eef5fb;
+  color: #0875bd;
+}
+
+/* BOOKING PRICE ESTIMATE */
+
+.booking-price {
+  margin-top: 25px;
+  padding: 20px;
+  background: #101923;
+  border: 1px solid #2a3948;
+  line-height: 2;
+}
+
+.booking-price p {
+  color: #aab4c0;
+  font-size: 13px;
+}
+
+.booking-price strong {
+  color: white;
+}
+
+.booking-price h3 {
+  margin-top: 10px;
+  color: #1689df;
+  font-size: 18px;
+}
+
+.light-theme .booking-price {
+  background: #f4f6f8;
+  border-color: #d7e0e8;
+}
+
+.light-theme .booking-price p {
+  color: #526170;
+}
+
+.light-theme .booking-price strong {
+  color: #17212c;
+}
+
+/* ADMIN LOGIN PAGE */
+
+.admin-login {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  background:
+    radial-gradient(ellipse at 80% 20%, #203c59 0%, transparent 40%),
+    linear-gradient(135deg, #090d13, #142438);
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 45px 40px;
+  background: #101923;
+  border: 1px solid #2a3948;
+  border-top: 3px solid #1689df;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.admin-login-card h2 {
+  color: #ffffff;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.admin-login-card h2 span {
+  color: #1689df;
+}
+
+.admin-login-card > p:not(.subtitle) {
+  color: #aab4c0;
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.admin-login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-login-card label {
+  color: #c1c8d1;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.admin-login-card input {
+  width: 100%;
+  padding: 15px;
+  background: #090d13;
+  border: 1px solid #394b5d;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.admin-login-card input:focus {
+  border-color: #1689df;
+}
+
+.admin-login-card input::placeholder {
+  color: #768391;
+}
+
+.admin-login-card button {
+  margin-top: 20px;
+  padding: 16px;
+  background: #1689df;
+  color: white;
+  border: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-login-card button:hover {
+  background: white;
+  color: #090d13;
+}
+
+.admin-login-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-login-card form + p {
+  color: #1689df;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+@media (max-width: 500px) {
+  .admin-login-card {
+    padding: 35px 25px;
+  }
+
+  .admin-login-card h2 {
+    font-size: 27px;
+  }
+}
+
+/* ===== ADMIN DASHBOARD ===== */
+
+.admin-dashboard {
+  min-height: 100vh;
+  padding: 70px 8%;
+  background: #101419;
+  color: #f5f5f5;
+}
+
+.admin-dashboard .section-heading {
+  margin-bottom: 40px;
+}
+
+.admin-dashboard .section-heading h2 {
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.admin-dashboard .section-heading h2 span {
+  color: #1685e8;
+}
+
+.admin-dashboard .section-heading > p:last-child {
+  color: #aab2bd;
+}
+
+/* Summary cards */
+
+.admin-summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-bottom: 45px;
+}
+
+.admin-summary .admin-card {
+  background: #1b222b;
+  border: 1px solid #303b48;
+  border-radius: 14px;
+  padding: 28px;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+
+.admin-summary .admin-card:hover {
+  transform: translateY(-5px);
+  border-color: #1685e8;
+}
+
+.admin-summary .admin-card h3 {
+  font-size: 34px;
+  color: #1685e8;
+  margin-bottom: 8px;
+}
+
+.admin-summary .admin-card p {
+  color: #c0c8d2;
+  font-size: 15px;
+}
+
+/* Booking section */
+
+.admin-bookings {
+  background: #151c24;
+  border: 1px solid #303b48;
+  border-radius: 14px;
+  padding: 28px;
+}
+
+.admin-bookings > h3 {
+  font-size: 23px;
+  margin-bottom: 24px;
+}
+
+.admin-bookings > div.admin-card {
+  background: #202934;
+  border: 1px solid #354250;
+  border-left: 4px solid #1685e8;
+  border-radius: 10px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.admin-bookings > div.admin-card:last-child {
+  margin-bottom: 0;
+}
+
+.admin-bookings .admin-card h4 {
+  font-size: 20px;
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.admin-bookings .admin-card p {
+  color: #c2ccd7;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Loading and error messages */
+
+.admin-dashboard > p {
+  color: #c2ccd7;
+  font-size: 16px;
+}
+
+/* Responsive design */
+
+@media (max-width: 768px) {
+  .admin-dashboard {
+    padding: 45px 5%;
+  }
+
+  .admin-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-dashboard .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .admin-bookings {
+    padding: 18px;
+  }
+}
+
+/* ===== BOOKING ACTION BUTTONS ===== */
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.booking-actions button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.booking-actions button:first-child {
+  background: #1685e8;
+  color: #ffffff;
+}
+
+.booking-actions button:first-child:hover {
+  background: #0868bd;
+}
+
+.booking-actions button:last-child {
+  background: #c0392b;
+  color: #ffffff;
+}
+
+.booking-actions button:last-child:hover {
+  background: #962d22;
+}
+
+@media (max-width: 480px) {
+  .booking-actions {
+    flex-direction: column;
+  }
+
+  .booking-actions button {
+    width: 100%;
+  }
+}
+
+/* Admin Logout Button */
+
+.admin-logout-btn {
+  background: #c0392b;
+  color: #ffffff;
+  border: none;
+  padding: 11px 24px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: 0.3s ease;
+}
+
+.admin-logout-btn:hover {
+  background: #962d22;
+  transform: translateY(-2px);
+}
+
+/* Selected Rental Experience */
+
+.option-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.option-card.selected {
+  border: 2px solid #1685e8;
+  background: rgba(22, 133, 232, 0.12);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(22, 133, 232, 0.15);
+}
+
+.navbar {
+  min-height: 90px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #090d13;
+  border-bottom: 1px solid #202a35;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid #6caee0;
+  background: #e8f4ff;
+  color: #167ac0;
+  font-size: 19px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: #d2eaff;
+  transform: rotate(15deg);
+}
+
+.light-theme .theme-toggle {
+  background: #fff4d6;
+  color: #d18a16;
+  border-color: #f0cf82;
+}
+
+.light-theme .theme-toggle:hover {
+  background: #ffebbd;
+}
+.booking-price {
+  margin-top: 30px;
+  padding: 25px;
+  background: #111c29;
+  border: 1px solid #287fbd;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+.booking-price h3:first-child {
+  color: #55b8ff;
+  margin-bottom: 18px;
+}
+
+.booking-price p {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid #293747;
+  color: #cbd5df;
+}
+
+.booking-price strong {
+  color: #ffffff;
+}
+
+.booking-price h3:last-child {
+  margin-top: 20px;
+  color: #55b8ff;
+  font-size: 22px;
+}
+
+/* Improved mobile navbar layout */
+@media (max-width: 600px) {
+  .navbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 8px;
+    padding: 14px 5%;
+  }
+
+  .brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .bmw-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .nav-actions {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .nav-button {
+    display: none;
+  }
+}
+
+/* Hamburger menu button */
+.hamburger {
+  display: none;
+  background: transparent;
+  border: 1px solid #1689df;
+  color: #1689df;
+  border-radius: 8px;
+  font-size: 24px;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile navigation */
+@media (max-width: 768px) {
+  .navbar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 14px 5%;
+    gap: 12px;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-button {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+    gap: 0;
+    order: 3;
+    padding: 8px 0;
+    border-top: 1px solid #263646;
+  }
+
+  .nav-links.menu-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 13px 8px;
+    font-size: 15px;
+  }
+}
+
+/* Compact and polished mobile design */
+@media (max-width: 768px) {
+  /* Navbar */
+  .navbar {
+    padding: 10px 5%;
+    gap: 8px;
+  }
+
+  .bmw-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-text strong {
+    font-size: 17px;
+  }
+
+  .brand-text small {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .theme-toggle,
+  .hamburger {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+    border-radius: 8px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    padding: 11px 8px;
+  }
+
+  /* Hero section */
+  .hero {
+    min-height: auto;
+    padding: 65px 25px;
+    gap: 25px;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero .subtitle {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 9vw, 40px);
+    line-height: 1.15;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .hero-buttons a {
+    font-size: 13px;
+    padding: 13px 18px;
+  }
+
+  .hero-image img {
+    max-width: 100%;
+  }
+}
+
+/* Simple sun and moon theme toggle */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  font-size: 21px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle:hover {
+  background: transparent !important;
+  transform: scale(1.1);
+}
