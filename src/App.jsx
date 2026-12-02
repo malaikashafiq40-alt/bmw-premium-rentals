@@ -22,12 +22,9 @@ function App() {
   useEffect(() => {
     async function checkAdminSession() {
       try {
-        const response = await fetch(
-          "https://bmwpremiumrentals-jj7o1811.back4.app/api/admin/me",
-          {
-            credentials: "include",
-          },
-        );
+        const response = await fetch("/api/admin/me", {
+          credentials: "include",
+        });
 
         setIsAdmin(response.ok);
       } catch (error) {

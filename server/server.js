@@ -14,6 +14,55 @@ const verifyAdmin = require("./middleware/auth");
 dotenv.config();
 
 const app = express();
+// Connect to MongoDB before handling API requests
+let databaseReady;
+
+async function prepareDatabase() {
+  if (!databaseReady) {
+    databaseReady = (async () => {
+      await mongoose.connect(process.env.MONGODB_URI);
+
+      if (
+        !process.env.ADMIN_USERNAME ||
+        !process.env.ADMIN_PASSWORD ||
+        !process.env.JWT_SECRET
+      ) {
+        throw new Error("Admin environment variables are missing.");
+      }
+
+      const existingAdmin = await Admin.findOne({
+        username: process.env.ADMIN_USERNAME,
+      });
+
+      if (!existingAdmin) {
+        const hashedPassword = await bcrypt.hash(
+          process.env.ADMIN_PASSWORD,
+          12,
+        );
+
+        await Admin.create({
+          username: process.env.ADMIN_USERNAME,
+          password: hashedPassword,
+        });
+      }
+    })().catch((error) => {
+      databaseReady = null;
+      throw error;
+    });
+  }
+
+  return databaseReady;
+}
+
+app.use(async (req, res, next) => {
+  try {
+    await prepareDatabase();
+    next();
+  } catch (error) {
+    console.error("Database connection error:", error.message);
+    res.status(500).json({ message: "Database connection failed." });
+  }
+});
 const PORT = process.env.PORT || 5000;
 
 console.log("Backend folder:", process.cwd());
@@ -255,41 +304,11 @@ app.patch("/api/admin/bookings/:id/status", verifyAdmin, async (req, res) => {
   }
 });
 
-// Connect to MongoDB, create admin, and start server
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(async () => {
-    console.log("MongoDB connected successfully!");
+module.exports = app;
 
-    if (
-      !process.env.ADMIN_USERNAME ||
-      !process.env.ADMIN_PASSWORD ||
-      !process.env.JWT_SECRET
-    ) {
-      throw new Error("Admin environment variables are missing.");
-    }
-
-    const existingAdmin = await Admin.findOne({
-      username: process.env.ADMIN_USERNAME,
-    });
-
-    if (!existingAdmin) {
-      const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD, 12);
-
-      await Admin.create({
-        username: process.env.ADMIN_USERNAME,
-        password: hashedPassword,
-      });
-
-      console.log("Admin account created successfully!");
-    } else {
-      console.log("Admin account already exists.");
-    }
-
-    app.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
-    });
-  })
-  .catch((error) => {
-    console.error("Server startup failed:", error.message);
+// Allow local development
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
   });
+}
