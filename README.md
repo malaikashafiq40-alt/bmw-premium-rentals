@@ -1,16 +1,48 @@
-# React + Vite
+# BMW Premium Rentals 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A premium BMW car rental website built with React, Vite, Node.js, Express, and MongoDB. This project allows users to explore available BMW cars, submit rental booking requests, and lets the administrator manage bookings through a secure dashboard.
 
-Currently, two official plugins are available:
+## 🌐 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[Visit BMW Premium Rentals](https://bmw-premium-rentals.vercel.app/)
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Browse available BMW cars and rental details.
+- Submit rental booking requests.
+- Choose self-drive or driver-assisted rental options.
+- Secure administrator login and logout.
+- Admin dashboard to view customer bookings.
+- Update booking statuses, including Confirmed and Cancelled.
 
-## Expanding the ESLint configuration
+## 🛠️ Technologies Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Frontend:** React, Vite, HTML, CSS, JavaScript
+
+**Backend:** Node.js, Express.js
+
+**Database:** MongoDB Atlas, Mongoose
+
+**Deployment:** Vercel, GitHub
+
+## 📂 Project Structure
+
+- `src/` – React frontend and components
+- `server/` – Express backend, models, and middleware
+- `api/` – Vercel serverless API routes
+
+## 🚀 Getting Started
+
+1. Clone the repository:
+   `git clone https://github.com/malaikashafiq40-alt/bmw-premium-rentals.git`
+2. Open the project folder.
+3. Install dependencies:
+   `npm install`
+4. Configure the required environment variables.
+5. Start the development server using the project's configured scripts.
+
+## 👩‍💻 Developer
+
+**Malaika Shafiq**
+
+[GitHub](https://github.com/malaikashafiq40-alt)
