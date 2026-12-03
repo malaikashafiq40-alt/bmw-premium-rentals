@@ -10,17 +10,14 @@ function AdminDashboard({ onLogout }) {
 
   async function updateBookingStatus(bookingId, newStatus) {
     try {
-      const response = await fetch(
-        `http://localhost:5000/api/admin/bookings/${bookingId}/status`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          credentials: "include",
-          body: JSON.stringify({ status: newStatus }),
+      const response = await fetch(`/api/admin/bookings/${bookingId}/status`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
         },
-      );
+        credentials: "include",
+        body: JSON.stringify({ status: newStatus }),
+      });
 
       const data = await response.json();
 
@@ -43,12 +40,9 @@ function AdminDashboard({ onLogout }) {
   useEffect(() => {
     async function fetchBookings() {
       try {
-        const response = await fetch(
-          "http://localhost:5000/api/admin/bookings",
-          {
-            credentials: "include",
-          },
-        );
+        const response = await fetch("/api/admin/bookings", {
+          credentials: "include",
+        });
 
         const data = await response.json();
 
@@ -80,7 +74,7 @@ function AdminDashboard({ onLogout }) {
   );
 
   async function handleLogout() {
-    await fetch("http://localhost:5000/api/admin/logout", {
+    await fetch("/api/admin/logout", {
       method: "POST",
       credentials: "include",
     });
